@@ -1,0 +1,11 @@
+name: meta data on issues
+on:
+  [issues]
+jobs:
+    issue_data:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout code
+          uses: actions/checkout@v2
+        - name: github meta context
+          run: echo "${{ toJson(github) }}"
